@@ -1,4 +1,8 @@
+import pytest
 import requests
+
+# Every test in this file is part of the regression suite.
+pytestmark = pytest.mark.regression
 
 # Shipment data reused by the tests.
 SHIPMENT = {
@@ -14,6 +18,7 @@ def create_shipment(base_url, api_headers):
     return requests.post(f"{base_url}/shipments", json=SHIPMENT, headers=api_headers, timeout=5)
 
 
+@pytest.mark.smoke
 def test_create_shipment(base_url, api_headers):
     # A new shipment returns 201 with an id, status "created" and the data we sent.
     response = create_shipment(base_url, api_headers)
@@ -25,6 +30,7 @@ def test_create_shipment(base_url, api_headers):
         assert body[field] == value
 
 
+@pytest.mark.smoke
 def test_get_shipment(base_url, api_headers):
     # A created shipment can be fetched by id with the same data.
     created = create_shipment(base_url, api_headers)

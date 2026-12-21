@@ -1,6 +1,9 @@
 import pytest
 import requests
 
+# Every test in this file is part of the regression suite.
+pytestmark = pytest.mark.regression
+
 # A valid shipment. Each case below changes just one field of it.
 VALID = {
     "origin": "Karachi",
