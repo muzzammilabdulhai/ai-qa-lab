@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleetmind-sdk"
+version = "1.0.0"
+description = "Small Python SDK for the FleetMind Ops API"
+requires-python = ">=3.9"
+dependencies = ["requests"]
+
+# Only package the SDK (not the app or tests folders).
+[tool.setuptools]
+packages = ["fleetmind_sdk"]
