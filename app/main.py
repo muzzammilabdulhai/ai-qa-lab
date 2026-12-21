@@ -19,8 +19,8 @@ API_KEY = os.getenv("FLEETMIND_API_KEY", "test-key-123")
 # is a local practice project.
 TEST_MODE = os.getenv("FLEETMIND_TEST_MODE", "1") == "1"
 
-# Rate limit: at most 10 requests in any 10 seconds per key.
-MAX_REQUESTS = 10
+# Rate limit: requests allowed per 10 seconds per key (set FLEETMIND_RATE_LIMIT to change).
+MAX_REQUESTS = int(os.getenv("FLEETMIND_RATE_LIMIT", "10"))
 WINDOW_SECONDS = 10
 
 # In-memory "database".
