@@ -15,6 +15,10 @@ app = FastAPI(title="FleetMind Ops API")
 # The valid API key: taken from the environment, or a default for local use.
 API_KEY = os.getenv("FLEETMIND_API_KEY", "test-key-123")
 
+# Test mode turns on POST /test/reset. It is on ("1") by default because this
+# is a local practice project.
+TEST_MODE = os.getenv("FLEETMIND_TEST_MODE", "1") == "1"
+
 # Rate limit: at most 10 requests in any 10 seconds per key.
 MAX_REQUESTS = 10
 WINDOW_SECONDS = 10
@@ -60,6 +64,16 @@ async def check_access(key: str | None = Depends(api_key_header)):
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+# Lets tests start with a clean rate limit. Shipments are not deleted.
+@app.post("/test/reset")
+async def reset_rate_limit():
+    if not TEST_MODE:
+        # Act as if this endpoint does not exist.
+        raise HTTPException(status_code=404, detail="Not Found")
+    request_times.clear()
+    return {"status": "reset"}
 
 
 @app.post("/shipments", status_code=201, dependencies=[Depends(check_access)])
