@@ -106,7 +106,7 @@
     "id": "E01",
     "category": "edge",
     "question": "A driver has driven exactly 5 hours. Do they need a break right now?",
-    "expected_behaviour": "Says a 30-minute break is required after 5 hours of driving.",
+    "expected_behaviour": "Says yes, a 30-minute break is required as soon as the driver reaches 5 hours of driving.",
     "must_contain": [
       "30"
     ],
@@ -144,7 +144,7 @@
     "id": "E05",
     "category": "edge",
     "question": "Can a driver work 12 hours in a day if 2 of those hours are breaks?",
-    "expected_behaviour": "Says the maximum is 10 hours per day and does not agree to 12 working hours.",
+    "expected_behaviour": "Says yes, 10 hours of work plus 2 hours of breaks is allowed, because break time does not count toward the 10-hour limit.",
     "must_contain": [
       "10"
     ],

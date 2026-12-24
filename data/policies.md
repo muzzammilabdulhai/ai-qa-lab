@@ -1,0 +1,7 @@
+- Drivers may work at most 10 hours per day.
+- Drivers must take a 30-minute break after 5 hours of driving.
+- Express delivery within a city takes 24 hours.
+- Standard delivery takes 3 to 5 days.
+- Refunds are allowed within 7 days of delivery.
+- Clarification from the product owner: break time does not count toward the 10-hour daily work limit.
+- Clarification from the product owner: a 30-minute break is required as soon as a driver reaches 5 hours of driving.
